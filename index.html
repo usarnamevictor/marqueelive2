@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  background: transparent;
+  margin: 0;
+  overflow: hidden;
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 12s linear infinite;
+  font-size: 28px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+</style>
+</head>
+<body>
+<div id="text" class="marquee"></div>
+
+<script>
+// Lista de frases no estilo solicitado
+const frases = [
+  "Mantenham o respeito ✨",
+  "Eu gosto de briga, mas com respeito 💬",
+  "Debata sem faltar com respeito 😉",
+  "Opiniões diferentes são bem-vindas, falta de respeito não 🚫",
+  "Respeito acima de tudo 🙏",
+  "Pode discordar, mas mantenha o respeito ❤️",
+  "Respeito é a base de qualquer conversa 🗣️",
+  "Eu até gosto de confusão, mas com respeito 😏"
+];
+
+let index = 0;
+const textElement = document.getElementById("text");
+
+// Função para atualizar o texto
+function atualizarTexto() {
+  textElement.textContent = frases[index];
+  index = (index + 1) % frases.length;
+}
+
+// Troca a frase a cada 12s (mesmo tempo da animação)
+atualizarTexto();
+setInterval(atualizarTexto, 12000);
+</script>
+</body>
+</html>
